@@ -3,13 +3,13 @@ package com.example.tuan8_springboot_book_crud.Controller;
 import com.example.tuan8_springboot_book_crud.DTO.BookDto;
 import com.example.tuan8_springboot_book_crud.Entity.Book;
 import com.example.tuan8_springboot_book_crud.Service.BookService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 @RestController
 @RequestMapping("/api/books")
-@CrossOrigin(origins = "http://localhost:5173")
 public class BookController {
     @Autowired
     private BookService service;
@@ -20,7 +20,7 @@ public class BookController {
     }
 
     @PostMapping(consumes = "application/json")
-    public Book create(@RequestBody BookDto b) {
+    public Book create(@Valid @RequestBody BookDto b) {
         return service.create(b);
     }
     @DeleteMapping("/{id}")
@@ -29,7 +29,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public Book update(@PathVariable Long id, @RequestBody BookDto b) {
+    public Book update(@PathVariable Long id,@Valid @RequestBody BookDto b) {
         return service.update(id, b);
     }
     @GetMapping("/{id}")

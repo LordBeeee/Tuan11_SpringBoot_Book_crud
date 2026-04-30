@@ -51,8 +51,8 @@ public class BookService {
         book.setDescription(req.getDescription());
         book.setImageUrl(req.getImageUrl());
 
-        book.setCreatedAt(req.getCreatedAt());
-        book.setUpdatedAt(req.getUpdatedAt());
+//        book.setCreatedAt(req.getCreatedAt());
+//        book.setUpdatedAt(req.getUpdatedAt());
 
         return bookRepository.save(book);
     }
@@ -69,7 +69,7 @@ public class BookService {
         book.setDescription(req.getDescription());
         book.setImageUrl(req.getImageUrl());
 
-        book.setUpdatedAt(req.getUpdatedAt());
+//        book.setUpdatedAt(req.getUpdatedAt());
 
         return bookRepository.save(book);
     }
