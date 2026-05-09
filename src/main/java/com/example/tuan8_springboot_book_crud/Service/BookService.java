@@ -5,7 +5,6 @@ import com.example.tuan8_springboot_book_crud.Entity.Book;
 import com.example.tuan8_springboot_book_crud.Repository.BookRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
@@ -25,34 +24,20 @@ public class BookService {
                 book.getId(),
                 book.getTitle(),
                 book.getAuthor(),
-                book.getCategory(),
-                book.getPublisher(),
-                book.getPublishedYear(),
+                book.getPrice(),
                 book.getQuantity(),
-                book.getDescription(),
-                book.getImageUrl(),
-                book.getCreatedAt(),
-                book.getUpdatedAt());
+                book.getCoverImage()
+        );
     }
 
-    public void delete(Long id) {
-        bookRepository.deleteById(id);
-    }
-
-    public Book create(BookDto req){
-        Book book = new Book ();
+    public Book create(BookDto req) {
+        Book book = new Book();
 
         book.setTitle(req.getTitle());
         book.setAuthor(req.getAuthor());
-        book.setCategory(req.getCategory());
-        book.setPublisher(req.getPublisher());
-        book.setPublishedYear(req.getPublishedYear());
+        book.setPrice(req.getPrice());
         book.setQuantity(req.getQuantity());
-        book.setDescription(req.getDescription());
-        book.setImageUrl(req.getImageUrl());
-
-//        book.setCreatedAt(req.getCreatedAt());
-//        book.setUpdatedAt(req.getUpdatedAt());
+        book.setCoverImage(req.getCoverImage());
 
         return bookRepository.save(book);
     }
@@ -62,21 +47,18 @@ public class BookService {
 
         book.setTitle(req.getTitle());
         book.setAuthor(req.getAuthor());
-        book.setCategory(req.getCategory());
-        book.setPublisher(req.getPublisher());
-        book.setPublishedYear(req.getPublishedYear());
+        book.setPrice(req.getPrice());
         book.setQuantity(req.getQuantity());
-        book.setDescription(req.getDescription());
-        book.setImageUrl(req.getImageUrl());
-
-//        book.setUpdatedAt(req.getUpdatedAt());
+        book.setCoverImage(req.getCoverImage());
 
         return bookRepository.save(book);
     }
+
+    public void delete(Long id) {
+        bookRepository.deleteById(id);
+    }
+
     public List<Book> search(String keyword) {
-        return bookRepository
-                .findByTitleContainingIgnoreCaseOrAuthorContainingIgnoreCaseOrCategoryContainingIgnoreCase(
-                        keyword, keyword, keyword
-                );
+        return bookRepository.findByTitleContainingIgnoreCase(keyword);
     }
 }
